@@ -8,6 +8,7 @@ A collection of deep learning projects. Each project lives in its own folder wit
 | --- | --- | --- |
 | [highway-networks](highway-networks/) | PyTorch implementation of Highway Networks, with CIFAR-10 experiments comparing highway and standard CNNs at different depths. | [Highway Networks](https://arxiv.org/pdf/1505.00387) |
 | [resnet-56](resnet-56/) | PyTorch implementation of the original ResNet-56 architecture for CIFAR-10. | [Deep Residual Learning for Image Recognition](https://arxiv.org/pdf/1512.03385) |
+| [gpt-2](gpt-2/) | GPT-2 on Tiny Shakespeare, starting with a comparison of manual and built-in PyTorch causal attention. | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) |
 
 More projects will be added here.
 

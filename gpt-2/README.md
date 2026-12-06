@@ -39,6 +39,9 @@ and [original model code](https://github.com/openai/gpt-2/blob/master/src/model.
    trains both variants from the same initial weights for each seed, records
    throughput and validation loss, and generates a continuation from each
    final checkpoint.
+4. [Training budget](notebooks/04_training_budget.ipynb) follows one model
+   through a longer run and compares validation loss and fixed-prompt
+   continuations at several checkpoints.
 
 ## Run the notebook
 
@@ -88,6 +91,17 @@ throughput and final validation loss, plots the held-out loss curves, and
 generates examples from the same prompt and seed. Each execution saves model
 checkpoints and a `results.json` with the hardware, configuration, and metrics
 in a fresh directory under `checkpoints/comparison/`.
+
+## Run the training-budget experiment
+
+Open [the training-budget notebook](notebooks/04_training_budget.ipynb) and
+run it top to bottom. It trains one PyTorch-attention model from scratch for
+up to 30,000 updates with the same model, data, and optimizer settings as
+the seed-42 comparison run. It records validation loss every 1,000 updates
+and saves checkpoints at 3k, 6k, 10k, 20k, and 30k when reached. Early stopping
+can trigger from 10k if four validation checks pass without an improvement
+greater than 0.005. Each run saves its validation history, best and final
+checkpoints, and fixed-prompt samples under `checkpoints/training-budget/`.
 
 ## Attention comparison results
 

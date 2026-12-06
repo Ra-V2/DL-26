@@ -1,0 +1,85 @@
+{
+  "sampling": {
+    "new_tokens": 160,
+    "temperature": 0.8,
+    "top_k": 20,
+    "seed": 42
+  },
+  "samples": [
+    {
+      "step": 3000,
+      "prompt": "First Citizen:",
+      "continuation": "\nI to be in my bet ith bor whak, donnce, igntil\nThe on the fellt and silld an monguath ar fet noowy.\n\nQUOORTIUK:\nThir shat thinchise the for me weror thin ceann"
+    },
+    {
+      "step": 3000,
+      "prompt": "KING RICHARD III:",
+      "continuation": "\nI to be noth flomedst were serad of pridsare\nFnding leant ot the hest dove tho o an anding?\n\nPrILAMIUR:\nO fays forrt with thinghond an be bere beaing mar and l"
+    },
+    {
+      "step": 3000,
+      "prompt": "I pray you,",
+      "continuation": " ther beay lagent,\nSeleas a pout comet ha nongered this you.\n\n\nPUKIN EDWAAD:\nWithis so the ond nowy math.\n\nLICARK:\nIt bet the. Berert ay ou tan lenes thin so th"
+    },
+    {
+      "step": 6000,
+      "prompt": "First Citizen:",
+      "continuation": "\nAnd, be you nobly leaso.\n\nDUKE VINCENTERD:\nWarl he are thet least cestion; and nor man lorf; you I ar to compore opones,\nAnd comising sing tis comme than in th"
+    },
+    {
+      "step": 6000,
+      "prompt": "KING RICHARD III:",
+      "continuation": "\nWhas be compe, to is the say, and and sloly sworrow come twoord the he ad.\n\nGONGLIXET:\nMy a senold a me\nI fate yound me the right.\n\nENLENTES RILAND:\nWhen way p"
+    },
+    {
+      "step": 6000,
+      "prompt": "I pray you,",
+      "continuation": " whas and of I doisk.\n\nShall May will to slay curse poon upteres the he deres mostral coursuringse bead pitan,\nAnd by he the right, he brothen to know but deart"
+    },
+    {
+      "step": 10000,
+      "prompt": "First Citizen:",
+      "continuation": "\nWhat a sweet of a dam as him.\n\nFirst Mark?\n\nGLY:\nDUKE VINCENTIO:\nI meated them, worten fork me light,\nTo will then me, and which out the their coud then,\nWhen "
+    },
+    {
+      "step": 10000,
+      "prompt": "KING RICHARD III:",
+      "continuation": "\nThen with lived befty bath boine for to scourial:\nThat they is the as genter him: call of lord off your with a fat a him stast\nI'll there of the rought all ren"
+    },
+    {
+      "step": 10000,
+      "prompt": "I pray you,",
+      "continuation": " thereant it gote.\nBy this now ear mettled thou; but prove in the below disd as lath' face not in upon to theer in more me thees,\nWe then their connot fout stan"
+    },
+    {
+      "step": 20000,
+      "prompt": "First Citizen:",
+      "continuation": "\nThere's contre they begar sends upon thempere;\nAnd I will wo fear fless no his lay his with a faughted me pass he dremand the exty,\nThe for my on of thing form"
+    },
+    {
+      "step": 20000,
+      "prompt": "KING RICHARD III:",
+      "continuation": "\nThere, sir. Noble it the world.\n\nRUTHESSIol begain the not!\n\nGLOUCESTER:\nO, swifting the play of gried bide.\n\nCORIOLANUS:\nI readier the man forth\nIn than me to"
+    },
+    {
+      "step": 20000,
+      "prompt": "I pray you,",
+      "continuation": " thereof is suide\nTo counter of be my speed they souls the bard;\nAnd say change move me be come supprice:\nThen the chalt the know\nA have of the a ascessing with"
+    },
+    {
+      "step": 30000,
+      "prompt": "First Citizen:",
+      "continuation": "\nTherefore and and father here eyests,\nOr gratents of the wath death: he name his armour have lewish and of he was seely and unswere and beast to king when and "
+    },
+    {
+      "step": 30000,
+      "prompt": "KING RICHARD III:",
+      "continuation": "\nAm to for our wise.\n\nCAMILLO:\nWhy, nor by that the fearfule\nWith the as lady oncenves and despertitied for he sin ming and by me.\n\nLADY CAPULET:\nWell, how shal"
+    },
+    {
+      "step": 30000,
+      "prompt": "I pray you,",
+      "continuation": " and, in the is never throught and and by.\n\nNet, by the king princees with the crutses of cursed been him withers.\nSir:\nWhat enful and words in will the wealthy"
+    }
+  ]
+}

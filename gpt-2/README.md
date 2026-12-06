@@ -124,3 +124,26 @@ checkpoints produced the same continuation with the same prompt and
 sampling seed.
 
 [Raw benchmark configuration and measurements](results/attention_comparison.json)
+
+## Training-budget results
+
+The seed-42 PyTorch model trained for 30,000 updates on the RTX 4050 with
+the same 48-character context and batch size of 16. Its 3,000-update
+validation loss matched the corresponding run in the attention comparison.
+
+| Updates | Validation loss | Character perplexity |
+| ---: | ---: | ---: |
+| 3,000 | 2.162 | 8.69 |
+| 6,000 | 1.962 | 7.12 |
+| 10,000 | 1.850 | 6.36 |
+| 20,000 | 1.744 | 5.72 |
+| 30,000 | 1.700 | 5.47 |
+
+The lowest validation loss occurred at 30,000 updates. It improved on
+26,000 updates by about 0.0008, indicating that the gains had nearly
+flattened in this run. Later continuations contained more recognizable
+words and speaker names, with broken phrases and abrupt changes of speaker
+still common.
+
+[Raw training-budget metrics](results/training_budget.json) ·
+[Fixed-prompt continuations](results/training_budget_samples.json)

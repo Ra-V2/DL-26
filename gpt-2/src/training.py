@@ -101,8 +101,9 @@ def train_model(
     report: Callable[[Progress], None] | None = None,
     *,
     warmup_steps: int | None = None,
+    should_stop: Callable[[Progress], bool] | None = None,
 ) -> list[Progress]:
-    """Train and optionally time updates after the specified warm-up."""
+    """Train with optional timing and an early-stop decision at each evaluation."""
     if len(corpus.train) <= model.config.context_length:
         raise ValueError("The training split must be longer than the context")
     if len(corpus.tokenizer.vocabulary) != model.config.vocab_size:
@@ -150,6 +151,8 @@ def train_model(
             if report is not None:
                 report(progress)
             model.train()
+            if should_stop is not None and should_stop(progress):
+                break
             interval_loss.zero_()
             interval_steps = 0
     return history

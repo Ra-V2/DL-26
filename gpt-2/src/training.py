@@ -5,6 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
+from time import perf_counter
 
 import torch
 from torch import Tensor
@@ -36,6 +37,8 @@ class Progress:
     step: int
     train_loss: float
     validation_loss: float
+    timed_steps: int = 0
+    train_seconds: float = 0.0
 
 
 def make_optimizer(model: GPT, learning_rate: float) -> AdamW:
@@ -96,11 +99,17 @@ def train_model(
     config: TrainingConfig,
     device: torch.device,
     report: Callable[[Progress], None] | None = None,
+    *,
+    warmup_steps: int | None = None,
 ) -> list[Progress]:
+    """Train and optionally time updates after the specified warm-up."""
     if len(corpus.train) <= model.config.context_length:
         raise ValueError("The training split must be longer than the context")
     if len(corpus.tokenizer.vocabulary) != model.config.vocab_size:
         raise ValueError("The corpus and model vocabulary sizes must match")
+    if warmup_steps is not None and not 0 <= warmup_steps < config.steps:
+        raise ValueError("warmup_steps must be non-negative and less than steps")
+    timed_after = config.steps if warmup_steps is None else warmup_steps
     torch.manual_seed(config.seed)
     batch_generator = torch.Generator().manual_seed(config.seed)
     model.to(device).train()
@@ -108,8 +117,13 @@ def train_model(
     history = []
     interval_loss = torch.zeros((), device=device)
     interval_steps = 0
+    started_at = None
 
     for step in range(1, config.steps + 1):
+        if step > timed_after and started_at is None:
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            started_at = perf_counter()
         x, y = random_batch(
             corpus.train, model.config.context_length, config.batch_size, batch_generator
         )
@@ -117,10 +131,20 @@ def train_model(
         interval_steps += 1
 
         if step % config.eval_every == 0 or step == config.steps:
+            train_seconds = 0.0
+            timed_steps = 0
+            if started_at is not None:
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                train_seconds = perf_counter() - started_at
+                timed_steps = min(interval_steps, step - timed_after)
+                started_at = None
             progress = Progress(
                 step,
                 interval_loss.item() / interval_steps,
                 evaluate(model, corpus.validation, config.batch_size),
+                timed_steps,
+                train_seconds,
             )
             history.append(progress)
             if report is not None:

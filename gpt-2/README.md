@@ -35,6 +35,10 @@ and [original model code](https://github.com/openai/gpt-2/blob/master/src/model.
 2. [Train and generate](notebooks/02_train_and_generate.ipynb) builds a batch,
    walks through the decoder, and runs a 100-step training and generation
    check for each attention backend.
+3. [Compare attention backends](notebooks/03_attention_comparison.ipynb)
+   trains both variants from the same initial weights for each seed, records
+   throughput and validation loss, and generates a continuation from each
+   final checkpoint.
 
 ## Run the notebook
 
@@ -74,3 +78,35 @@ attention backend, and vocabulary to the specified checkpoint. Both commands
 select CUDA when available. Pass `--device cpu` to force CPU use. Generation
 samples one character at a time from the most recent context window. Use
 `--temperature 0` for greedy decoding.
+
+## Run the attention comparison
+
+Open [the comparison notebook](notebooks/03_attention_comparison.ipynb) and
+run it top to bottom. With the default configuration, each backend trains for
+3,000 updates with each of three seeds. The notebook reports per-seed
+throughput and final validation loss, plots the held-out loss curves, and
+generates examples from the same prompt and seed. Each execution saves model
+checkpoints and a `results.json` with the hardware, configuration, and metrics
+in a fresh directory under `checkpoints/comparison/`.
+
+## Attention comparison results
+
+Both backends ran on an NVIDIA GeForce RTX 4050 Laptop GPU with PyTorch
+2.14.1 and CUDA 12.6. Each model trained in FP32 for 3,000 updates with a
+48-character context and a batch size of 16. Throughput was measured over
+2,900 updates per run after the first 100 warm-up updates.
+
+| Seed | Manual chars/s | PyTorch chars/s | Manual final loss | PyTorch final loss |
+| ---: | ---: | ---: | ---: | ---: |
+| 42 | 151,187 | 135,862 | 2.161836 | 2.161836 |
+| 43 | 144,665 | 143,730 | 2.126441 | 2.126441 |
+| 44 | 134,454 | 135,505 | 2.156150 | 2.156151 |
+
+The median of the three paired PyTorch/manual throughput ratios was
+0.994×. The manual backend was faster for seed 42, while the other two
+pairs were within 1% in throughput. The largest paired validation loss
+difference across all evaluation steps was 0.0000028. Both seed-42
+checkpoints produced the same continuation with the same prompt and
+sampling seed.
+
+[Raw benchmark configuration and measurements](results/attention_comparison.json)

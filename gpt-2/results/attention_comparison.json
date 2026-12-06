@@ -1,0 +1,340 @@
+{
+  "pytorch_version": "2.14.1+cu126",
+  "cuda_build": "12.6",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cpu_threads": 12,
+  "dtype": "torch.float32",
+  "float32_matmul_precision": "highest",
+  "train_characters": 1003854,
+  "validation_characters": 111540,
+  "model": {
+    "vocab_size": 65,
+    "context_length": 48,
+    "n_layers": 2,
+    "n_heads": 4,
+    "embed_dim": 64,
+    "dropout": 0.0
+  },
+  "training": {
+    "steps": 3000,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "eval_every": 500
+  },
+  "warmup_steps": 100,
+  "runs": [
+    {
+      "seed": 42,
+      "backend": "manual",
+      "initial_validation_loss": 4.166241740557115,
+      "history": [
+        {
+          "step": 500,
+          "train_loss": 2.78818603515625,
+          "validation_loss": 2.493760870637176,
+          "timed_steps": 400,
+          "train_seconds": 2.2364796998444945
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.42406201171875,
+          "validation_loss": 2.379408491648661,
+          "timed_steps": 500,
+          "train_seconds": 2.6417775000445545
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.328340576171875,
+          "validation_loss": 2.3081884475385293,
+          "timed_steps": 500,
+          "train_seconds": 2.5276186000555754
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.276619873046875,
+          "validation_loss": 2.2685876688871156,
+          "timed_steps": 500,
+          "train_seconds": 2.4788214000873268
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.21966943359375,
+          "validation_loss": 2.215517526380907,
+          "timed_steps": 500,
+          "train_seconds": 2.4655020001810044
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.158267333984375,
+          "validation_loss": 2.161836050619066,
+          "timed_steps": 500,
+          "train_seconds": 2.3812684998847544
+        }
+      ],
+      "timed_tokens": 2227200,
+      "checkpoint": "manual-seed-42.pt",
+      "tokens_per_second": 151186.56506881712
+    },
+    {
+      "seed": 42,
+      "backend": "pytorch",
+      "initial_validation_loss": 4.166241740557115,
+      "history": [
+        {
+          "step": 500,
+          "train_loss": 2.78818603515625,
+          "validation_loss": 2.4937611508082376,
+          "timed_steps": 400,
+          "train_seconds": 2.2139367999043316
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.42406201171875,
+          "validation_loss": 2.379408771819722,
+          "timed_steps": 500,
+          "train_seconds": 2.724043200025335
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.328340576171875,
+          "validation_loss": 2.3081884475385293,
+          "timed_steps": 500,
+          "train_seconds": 2.8646178001072258
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.276619873046875,
+          "validation_loss": 2.2685876688871156,
+          "timed_steps": 500,
+          "train_seconds": 2.9975311998277903
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.21966943359375,
+          "validation_loss": 2.215517526380907,
+          "timed_steps": 500,
+          "train_seconds": 2.9205634999088943
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.158267333984375,
+          "validation_loss": 2.161836050619066,
+          "timed_steps": 500,
+          "train_seconds": 2.6723543000407517
+        }
+      ],
+      "timed_tokens": 2227200,
+      "checkpoint": "pytorch-seed-42.pt",
+      "tokens_per_second": 135862.4804283012
+    },
+    {
+      "seed": 43,
+      "backend": "pytorch",
+      "initial_validation_loss": 4.176377208868647,
+      "history": [
+        {
+          "step": 500,
+          "train_loss": 2.791466796875,
+          "validation_loss": 2.5016146258259444,
+          "timed_steps": 400,
+          "train_seconds": 2.157338900025934
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.43501025390625,
+          "validation_loss": 2.386264277517281,
+          "timed_steps": 500,
+          "train_seconds": 2.586996399797499
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.33905712890625,
+          "validation_loss": 2.312234537919472,
+          "timed_steps": 500,
+          "train_seconds": 2.7962510001379997
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.2632939453125,
+          "validation_loss": 2.2462675611221186,
+          "timed_steps": 500,
+          "train_seconds": 2.7257030000910163
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.187705078125,
+          "validation_loss": 2.1828383737975057,
+          "timed_steps": 500,
+          "train_seconds": 2.667860700050369
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.12158203125,
+          "validation_loss": 2.126441059853504,
+          "timed_steps": 500,
+          "train_seconds": 2.561564799863845
+        }
+      ],
+      "timed_tokens": 2227200,
+      "checkpoint": "pytorch-seed-43.pt",
+      "tokens_per_second": 143730.0588421253
+    },
+    {
+      "seed": 43,
+      "backend": "manual",
+      "initial_validation_loss": 4.176377208868647,
+      "history": [
+        {
+          "step": 500,
+          "train_loss": 2.791466796875,
+          "validation_loss": 2.5016146258259444,
+          "timed_steps": 400,
+          "train_seconds": 2.0570881001185626
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.43501025390625,
+          "validation_loss": 2.386264277517281,
+          "timed_steps": 500,
+          "train_seconds": 2.571133099962026
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.33905712890625,
+          "validation_loss": 2.312234537919472,
+          "timed_steps": 500,
+          "train_seconds": 2.6383165000006557
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.263294189453125,
+          "validation_loss": 2.2462675611221186,
+          "timed_steps": 500,
+          "train_seconds": 2.458260199986398
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.187705078125,
+          "validation_loss": 2.1828383737975057,
+          "timed_steps": 500,
+          "train_seconds": 2.809576600091532
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.12158203125,
+          "validation_loss": 2.126441059853504,
+          "timed_steps": 500,
+          "train_seconds": 2.8612045999616385
+        }
+      ],
+      "timed_tokens": 2227200,
+      "checkpoint": "manual-seed-43.pt",
+      "tokens_per_second": 144664.90578340914
+    },
+    {
+      "seed": 44,
+      "backend": "manual",
+      "initial_validation_loss": 4.196548124422848,
+      "history": [
+        {
+          "step": 500,
+          "train_loss": 2.787752685546875,
+          "validation_loss": 2.487954325392912,
+          "timed_steps": 400,
+          "train_seconds": 2.318524699890986
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.430873291015625,
+          "validation_loss": 2.3822816458817093,
+          "timed_steps": 500,
+          "train_seconds": 2.8620299000758678
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.330576904296875,
+          "validation_loss": 2.304992256071867,
+          "timed_steps": 500,
+          "train_seconds": 2.737288400065154
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.279843017578125,
+          "validation_loss": 2.2745554525771254,
+          "timed_steps": 500,
+          "train_seconds": 3.048285099910572
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.220572021484375,
+          "validation_loss": 2.202932942737518,
+          "timed_steps": 500,
+          "train_seconds": 2.8463551001623273
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.15373779296875,
+          "validation_loss": 2.1561498388456055,
+          "timed_steps": 500,
+          "train_seconds": 2.7523405998945236
+        }
+      ],
+      "timed_tokens": 2227200,
+      "checkpoint": "manual-seed-44.pt",
+      "tokens_per_second": 134453.58833216666
+    },
+    {
+      "seed": 44,
+      "backend": "pytorch",
+      "initial_validation_loss": 4.196548124422848,
+      "history": [
+        {
+          "step": 500,
+          "train_loss": 2.787752685546875,
+          "validation_loss": 2.487954325392912,
+          "timed_steps": 400,
+          "train_seconds": 2.1592252000700682
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.430873779296875,
+          "validation_loss": 2.3822816458817093,
+          "timed_steps": 500,
+          "train_seconds": 2.606833500089124
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.33057666015625,
+          "validation_loss": 2.304993797012704,
+          "timed_steps": 500,
+          "train_seconds": 2.806362099945545
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.279843994140625,
+          "validation_loss": 2.274552650866513,
+          "timed_steps": 500,
+          "train_seconds": 2.8518427000381052
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.220572509765625,
+          "validation_loss": 2.202932942737518,
+          "timed_steps": 500,
+          "train_seconds": 2.9925643999595195
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.15373828125,
+          "validation_loss": 2.1561505392732587,
+          "timed_steps": 500,
+          "train_seconds": 3.019439799943939
+        }
+      ],
+      "timed_tokens": 2227200,
+      "checkpoint": "pytorch-seed-44.pt",
+      "tokens_per_second": 135505.2157001389
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "pytorch_version": "2.14.1+cu126",
+  "cuda_build": "12.6",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "dtype": "torch.float32",
+  "float32_matmul_precision": "highest",
+  "backend": "pytorch",
+  "model": {
+    "vocab_size": 65,
+    "context_length": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "embed_dim": 64,
+    "dropout": 0.0
+  },
+  "training": {
+    "steps": 30000,
+    "batch_size": 6,
+    "learning_rate": 0.0003,
+    "eval_every": 1000,
+    "seed": 42
+  },
+  "train_characters": 1003854,
+  "validation_characters": 111540,
+  "milestones": [
+    30000
+  ],
+  "early_stopping": {
+    "min_steps": 30000,
+    "patience": 4,
+    "min_delta": 0.005
+  },
+  "stopped_early": false,
+  "initial_validation_loss": 4.16962816817436,
+  "history": [
+    {
+      "step": 1000,
+      "train_loss": 2.6524912109375,
+      "validation_loss": 2.4665646657223035,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 2000,
+      "train_loss": 2.40821484375,
+      "validation_loss": 2.365772846269018,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 3000,
+      "train_loss": 2.323656494140625,
+      "validation_loss": 2.301115809268507,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 4000,
+      "train_loss": 2.25949072265625,
+      "validation_loss": 2.260957770376281,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 5000,
+      "train_loss": 2.196353515625,
+      "validation_loss": 2.188014253982912,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 6000,
+      "train_loss": 2.10409912109375,
+      "validation_loss": 2.1100955999695175,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 7000,
+      "train_loss": 2.01102490234375,
+      "validation_loss": 2.041483668268498,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 8000,
+      "train_loss": 1.9267139892578125,
+      "validation_loss": 1.9911118532531222,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 9000,
+      "train_loss": 1.868278564453125,
+      "validation_loss": 1.9541799841311112,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 10000,
+      "train_loss": 1.8149622802734375,
+      "validation_loss": 1.9226174533122944,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 11000,
+      "train_loss": 1.777691650390625,
+      "validation_loss": 1.9111737262302873,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 12000,
+      "train_loss": 1.7443055419921876,
+      "validation_loss": 1.8713636597961252,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 13000,
+      "train_loss": 1.720780517578125,
+      "validation_loss": 1.8688547279426926,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 14000,
+      "train_loss": 1.698663330078125,
+      "validation_loss": 1.8382297895803261,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 15000,
+      "train_loss": 1.680515380859375,
+      "validation_loss": 1.8334525928150691,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 16000,
+      "train_loss": 1.6640712890625,
+      "validation_loss": 1.812919416078681,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 17000,
+      "train_loss": 1.653125732421875,
+      "validation_loss": 1.814437522974027,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 18000,
+      "train_loss": 1.6392376708984375,
+      "validation_loss": 1.7983304886631581,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 19000,
+      "train_loss": 1.6301304931640626,
+      "validation_loss": 1.7823377641452764,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 20000,
+      "train_loss": 1.621067138671875,
+      "validation_loss": 1.7794881442813724,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 21000,
+      "train_loss": 1.6131583251953125,
+      "validation_loss": 1.7729433482907324,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 22000,
+      "train_loss": 1.60237255859375,
+      "validation_loss": 1.7688994992782794,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 23000,
+      "train_loss": 1.596756103515625,
+      "validation_loss": 1.7618066886918478,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 24000,
+      "train_loss": 1.5871846923828126,
+      "validation_loss": 1.7511005119285632,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 25000,
+      "train_loss": 1.580451904296875,
+      "validation_loss": 1.7630481266642162,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 26000,
+      "train_loss": 1.57533349609375,
+      "validation_loss": 1.743980104492599,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 27000,
+      "train_loss": 1.573049560546875,
+      "validation_loss": 1.7517649376003013,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 28000,
+      "train_loss": 1.56383984375,
+      "validation_loss": 1.7441629161100602,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 29000,
+      "train_loss": 1.5577828369140625,
+      "validation_loss": 1.736521670671245,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    },
+    {
+      "step": 30000,
+      "train_loss": 1.555833984375,
+      "validation_loss": 1.73530348689696,
+      "timed_steps": 0,
+      "train_seconds": 0.0
+    }
+  ],
+  "best_step": 30000,
+  "best_checkpoint": "best.pt",
+  "checkpoints": {
+    "30000": "step-30000.pt"
+  },
+  "shared_context_length": 48
+}

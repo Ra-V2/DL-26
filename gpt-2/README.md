@@ -42,6 +42,13 @@ and [original model code](https://github.com/openai/gpt-2/blob/master/src/model.
 4. [Training budget](notebooks/04_training_budget.ipynb) follows one model
    through a longer run and compares validation loss and fixed-prompt
    continuations at several checkpoints.
+5. [Context length](notebooks/05_context_length.ipynb) compares 48- and
+   128-character contexts at the same training budget and on the same
+   held-out targets.
+
+The [implementation comparison](docs/implementation_comparison.md) checks
+the decoder against OpenAI's original GPT-2 and compares the experiment with
+nanoGPT and Saqib's GPT-2 implementation.
 
 ## Run the notebook
 
@@ -103,6 +110,16 @@ can trigger from 10k if four validation checks pass without an improvement
 greater than 0.005. Each run saves its validation history, best and final
 checkpoints, and fixed-prompt samples under `checkpoints/training-budget/`.
 
+## Run the context-length comparison
+
+Open [the context-length notebook](notebooks/05_context_length.ipynb) and
+run it top to bottom. It reuses the 30,000-update checkpoint from the
+training-budget experiment and trains a new model with a 128-character
+context. Both runs process 768 targets per update. If the baseline
+checkpoint is missing, rerun the training-budget notebook with
+`min_steps = 30_000`. The context notebook saves checkpoints, aligned loss
+scores, and generated samples under `checkpoints/context-length/`.
+
 ## Attention comparison results
 
 Both backends ran on an NVIDIA GeForce RTX 4050 Laptop GPU with PyTorch
@@ -147,3 +164,23 @@ still common.
 
 [Raw training-budget metrics](results/training_budget.json) ·
 [Fixed-prompt continuations](results/training_budget_samples.json)
+
+## Context-length results
+
+The two seed-42 PyTorch models saw 23.04 million character targets each
+over 30,000 updates. Evaluation scored the same 13,927 held-out targets
+with the indicated number of preceding characters.
+
+| Training context | Evaluation context | Validation loss |
+| ---: | ---: | ---: |
+| 48 | 48 | 1.6753 |
+| 128 | 48 | 1.7317 |
+| 128 | 128 | 1.7425 |
+
+The 48-character model had the lowest aligned loss at this budget. The
+128-character model generated the same continuation for both name prompts
+with the fixed sampling seed. The context comparison used one training seed,
+with batch sizes of 16 and 6 to keep the target count per update fixed.
+
+[Aligned scores and samples](results/context_length_comparison.json) ·
+[128-character training history](results/context_length_training.json)

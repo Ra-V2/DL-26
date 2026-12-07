@@ -1,0 +1,72 @@
+{
+  "baseline_checkpoint": "checkpoints/training-budget/20261206-191331-762051/step-30000.pt",
+  "long_checkpoint": "step-30000.pt",
+  "training_steps": 30000,
+  "targets_per_update": 768,
+  "total_training_targets": 23040000,
+  "evaluation": {
+    "start": 128,
+    "stride": 8,
+    "count": 13927
+  },
+  "scores": [
+    {
+      "trained_context": 48,
+      "evaluated_context": 48,
+      "validation_loss": 1.6752880252836218
+    },
+    {
+      "trained_context": 128,
+      "evaluated_context": 48,
+      "validation_loss": 1.7317481611707475
+    },
+    {
+      "trained_context": 128,
+      "evaluated_context": 128,
+      "validation_loss": 1.7424935040748186
+    }
+  ],
+  "prompts": {
+    "short": "First Citizen:",
+    "juliet": "My name is Juliet.\n\nPray, speak once more the name I gave thee when the watch did pass.\nThy name is ",
+    "tybalt": "My name is Tybalt.\n\nPray, speak once more the name I gave thee when the watch did pass.\nThy name is "
+  },
+  "sampling": {
+    "new_tokens": 160,
+    "temperature": 0.8,
+    "top_k": 20,
+    "seed": 42
+  },
+  "samples": [
+    {
+      "trained_context": 48,
+      "prompt": "short",
+      "continuation": "\nTherefore and and father here eyests,\nOr gratents of the wath death: he name his armour have lewish and of he was seely and unswere and beast to king when and "
+    },
+    {
+      "trained_context": 48,
+      "prompt": "juliet",
+      "continuation": "the creence in our from of this my brother.\n\nLUCIO:\nYes, deter so and what he do blised so love.\n\nYORK:\nBeack, the child of we woe his consul:\nThen, and I so su"
+    },
+    {
+      "trained_context": 48,
+      "prompt": "tybalt",
+      "continuation": "the creence in our from of this my brother.\n\nLUCIO:\nYes, deter so and what he do blised so love.\n\nYORK:\nBeack, the child of we woe his consul:\nThen, and I so su"
+    },
+    {
+      "trained_context": 128,
+      "prompt": "short",
+      "continuation": "\nThere for of is heads by a moontable to mean:\nHath you shaper for bodes your leary,\nWhich fain, how while carness impaters from for them\nThen he glook on and p"
+    },
+    {
+      "trained_context": 128,
+      "prompt": "juliet",
+      "continuation": "the defence have me.\n\nLUCIO:\nI am cannoon.\n\nTHESS OF YORK:\nMy lord, it you, and none, sir, you art are,\nCome, which thy come god him faulter some us and more.\n\n"
+    },
+    {
+      "trained_context": 128,
+      "prompt": "tybalt",
+      "continuation": "the defence have me.\n\nLUCIO:\nI am cannoon.\n\nTHESS OF YORK:\nMy lord, it you, and none, sir, you art are,\nCome, which thy come god him faulter some us and more.\n\n"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Compare text quality and validation loss at several training budgets."""
 
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from math import isfinite
 from pathlib import Path
 
@@ -33,12 +33,15 @@ def run_training_budget(
     min_steps: int,
     patience: int,
     min_delta: float,
+    shared_context_length: int | None = None,
 ) -> BudgetResult:
     """Train one model from scratch and retain milestone and best checkpoints."""
     if not 0 <= min_steps <= training.steps or patience < 1:
         raise ValueError("min_steps must be within the run and patience must be positive")
     if not isfinite(min_delta) or min_delta < 0:
         raise ValueError("min_delta must be finite and non-negative")
+    if shared_context_length is not None and not 0 < shared_context_length < model_config.context_length:
+        raise ValueError("shared_context_length must be smaller than the model context")
     if any(
         not 0 < step <= training.steps
         or (step % training.eval_every != 0 and step != training.steps)
@@ -49,8 +52,16 @@ def run_training_budget(
 
     # Match the paired comparison's initialization for this seed.
     torch.manual_seed(training.seed)
-    weights = GPT(model_config, "manual").state_dict()
+    reference_config = model_config
+    if shared_context_length is not None:
+        reference_config = replace(model_config, context_length=shared_context_length)
+    weights = GPT(reference_config, "manual").state_dict()
     model = GPT(model_config, "pytorch")
+    if shared_context_length is not None:
+        name = "position_embedding.weight"
+        positions = model.state_dict()[name].clone()
+        positions[:shared_context_length].copy_(weights[name])
+        weights[name] = positions
     model.load_state_dict(weights)
     model.to(device)
     initial_loss = evaluate(model, corpus.validation, training.batch_size)
@@ -113,6 +124,8 @@ def run_training_budget(
         "best_checkpoint": best_path.name,
         "checkpoints": {step: path.name for step, path in checkpoints.items()},
     }
+    if shared_context_length is not None:
+        payload["shared_context_length"] = shared_context_length
     temporary_path = output_dir / "results.tmp"
     temporary_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     temporary_path.replace(output_dir / "results.json")

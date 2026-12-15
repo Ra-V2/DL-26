@@ -17,7 +17,7 @@ attention mechanism. The decoder architecture follows the
 [GPT-2 paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)
 and [original model code](https://github.com/openai/gpt-2/blob/master/src/model.py).
 
-## Stages
+## Assignment workflow
 
 1. **Causal self-attention.** Compare outputs and gradients with identical
    weights and dropout disabled. Verify that changing future inputs cannot
@@ -50,10 +50,10 @@ The [implementation comparison](docs/implementation_comparison.md) checks
 the decoder against OpenAI's original GPT-2 and compares the experiment with
 nanoGPT and Saqib's GPT-2 implementation.
 
-## Run the notebook
+## Run the notebooks
 
 From the repository root, create a project-local virtual environment, install
-the dependencies, and open the notebook.
+the dependencies, and open the first notebook.
 
 ~~~powershell
 cd gpt-2
@@ -65,9 +65,10 @@ python -m pip install -r requirements.txt
 python -m jupyter notebook notebooks/01_causal_attention.ipynb
 ~~~
 
-The attention checks use synthetic tensors. To run the notebook's dataset
-inspection, save [Tiny Shakespeare's input.txt](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt)
-as `gpt-2/data/input.txt`. Local data and checkpoints are ignored by Git.
+Save [Tiny Shakespeare's input.txt](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt)
+as `gpt-2/data/input.txt` for dataset inspection and the training notebooks.
+The attention checks in the first notebook use synthetic tensors. Local data
+and checkpoints are ignored by Git.
 
 ## Train and generate from the command line
 
@@ -84,10 +85,12 @@ python -m src.generate checkpoints/manual.pt --prompt "First Citizen:" --new-tok
 ~~~
 
 Training starts from random weights and saves the final model, configuration,
-attention backend, and vocabulary to the specified checkpoint. Both commands
-select CUDA when available. Pass `--device cpu` to force CPU use. Generation
-samples one character at a time from the most recent context window. Use
-`--temperature 0` for greedy decoding.
+attention backend, and vocabulary to the specified checkpoint. The CLI
+defaults are 300 updates, a batch size of 32, a 64-character context, and
+an embedding width of 128. Notebook 03 sets its own benchmark configuration.
+Both commands select CUDA when available. Pass `--device cpu` to force CPU
+use. Generation samples one character at a time from the most recent context
+window. Use `--temperature 0` for greedy decoding.
 
 ## Run the attention comparison
 
